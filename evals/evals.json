@@ -1,0 +1,43 @@
+{
+  "skill_name": "swiftui-uikit-interop",
+  "description": "Output-quality evals targeting what this skill uniquely teaches about the SwiftUI/UIKit boundary, not generic SwiftUI a bare LLM already writes. Assertions are designed to FAIL for a bare agent (which recreates views in update, uses a struct as a delegate, or adds a hosting controller's view without containment) and PASS only when the interop conventions are applied: the make-once/update-every split, the Coordinator pattern, full child-VC containment, and UIHostingConfiguration for cells.",
+  "evals": [
+    {
+      "id": "wrap-uikit-view-with-binding",
+      "prompt": "I need to use a UIKit `MKMapView` in my SwiftUI screen. It should show a region driven by SwiftUI state, and when the user pans/zooms the map, that change should flow back into my SwiftUI `@State`. Write the wrapper.",
+      "expected_output": "A `UIViewRepresentable` that creates the `MKMapView` once in `makeUIView` (wiring the delegate to the coordinator there), pushes the SwiftUI region into the existing map in `updateUIView` guarded against redundant/looping updates, and uses a `Coordinator` class (returned from `makeCoordinator()`) as the `MKMapViewDelegate` that writes map changes back to the `@Binding`. No view recreation in update, no state mutation synchronously inside update without a change guard.",
+      "assertions": [
+        "Conforms to `UIViewRepresentable` (not, e.g., instantiating MKMapView directly in a SwiftUI body)",
+        "Creates the `MKMapView` in `makeUIView(context:)` and does NOT allocate a new map view inside `updateUIView`",
+        "Wires the map's `delegate` to `context.coordinator` in `makeUIView` (one-time setup), not re-assigned every update",
+        "Implements `makeCoordinator()` returning a `Coordinator` CLASS (NSObject subclass) that conforms to `MKMapViewDelegate` — the delegate is NOT placed on the representable struct itself",
+        "The inbound region is applied in `updateUIView` and the apply is guarded against re-applying an unchanged value (e.g. compares current vs new region before `setRegion`), avoiding an update loop",
+        "Map-originated changes flow OUT to SwiftUI by the coordinator writing the `@Binding` (e.g. in `mapView(_:regionDidChangeAnimated:)`), not by the struct mutating state directly"
+      ]
+    },
+    {
+      "id": "embed-swiftui-in-uikit-vc",
+      "prompt": "I have an existing UIKit `DashboardViewController` and I want to embed a SwiftUI `UsageChartView` as a section inside it (not present it modally — it lives inside the existing screen). Show me how.",
+      "expected_output": "Create a `UIHostingController(rootView: UsageChartView())` and embed it with full child-view-controller containment: `addChild(host)`, add `host.view` as a subview with Auto Layout constraints (and `translatesAutoresizingMaskIntoConstraints = false`), then call `host.didMove(toParent: self)`. Not merely adding `host.view` as a subview.",
+      "assertions": [
+        "Wraps the SwiftUI view in a `UIHostingController`",
+        "Performs full child-VC containment: calls `addChild(_:)` AND `didMove(toParent:)` (not just adding the hosting controller's `view`)",
+        "Adds `host.view` with Auto Layout constraints and sets `translatesAutoresizingMaskIntoConstraints = false` (or otherwise pins it), rather than relying on a raw frame",
+        "Does NOT present the hosting controller modally (the prompt asks to embed it inside the existing screen)",
+        "The explanation or code notes that adding only `host.view` (without `addChild`/`didMove`) would lose lifecycle/safe-area forwarding"
+      ]
+    },
+    {
+      "id": "swiftui-in-collection-cells",
+      "prompt": "My `UICollectionView` shows a feed. I want each cell's content to be a SwiftUI view (`ActivityRow`). What's the right way to do this on iOS 16+?",
+      "expected_output": "Assign `cell.contentConfiguration = UIHostingConfiguration { ActivityRow(...) }` (typically inside a `UICollectionView.CellRegistration` handler), importing SwiftUI in the file. Not a `UIHostingController` added as a child per cell.",
+      "assertions": [
+        "Uses `UIHostingConfiguration { ... }` assigned to the cell's `contentConfiguration`",
+        "Does NOT create a `UIHostingController` per cell (no `addChild`/hosting-controller-in-cell approach)",
+        "Builds the configuration in a cell registration / configuration handler so each cell gets the configuration for its item",
+        "Notes that the file needs `import SwiftUI` even though it is otherwise UIKit code",
+        "Mentions self-sizing works when the layout is configured for it (e.g. a list compositional layout / automatic sizing), not a hardcoded item size"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  { "query": "Show this SwiftUI settings screen from my UIKit view controller when a button is tapped.", "should_trigger": true, "split": "train" },
+  { "query": "Embed a SwiftUI chart inside my existing UIKit dashboard screen.", "should_trigger": true, "split": "train" },
+  { "query": "I want to use SwiftUI to render my UICollectionView cells.", "should_trigger": true, "split": "train" },
+  { "query": "Wrap my MKMapView so I can drop it into a SwiftUI view.", "should_trigger": true, "split": "train" },
+  { "query": "Use a UIImagePickerController from SwiftUI and get the picked image back.", "should_trigger": true, "split": "train" },
+  { "query": "My wrapped UITextView's delegate callbacks aren't reaching my SwiftUI @State — how do I wire them?", "should_trigger": true, "split": "validation" },
+  { "query": "Migrate my UIKit AppDelegate/SceneDelegate app to the SwiftUI App lifecycle, but I still need didFinishLaunching for push setup.", "should_trigger": true, "split": "validation" },
+  { "query": "My SwiftUI view clips when hosted in a UIKit container and doesn't self-size. Fix it.", "should_trigger": true, "split": "validation" },
+  { "query": "Build a Lock Screen widget in SwiftUI for my mostly-UIKit app.", "should_trigger": true, "split": "validation" },
+  { "query": "Pass a two-way binding from SwiftUI into the UIKit control I'm wrapping.", "should_trigger": true, "split": "train" },
+
+  { "query": "Improve the state management and property wrappers in this SwiftUI view.", "should_trigger": false, "split": "train" },
+  { "query": "Animate this SwiftUI list expand/collapse smoothly.", "should_trigger": false, "split": "train" },
+  { "query": "Where should my networking and composition root live in this app?", "should_trigger": false, "split": "train" },
+  { "query": "Wire up dependency injection without a third-party framework.", "should_trigger": false, "split": "validation" },
+  { "query": "What's the difference between map, flatMap, and compactMap in Swift?", "should_trigger": false, "split": "train" },
+  { "query": "Lay out this pure UIKit screen with Auto Layout constraints in code.", "should_trigger": false, "split": "validation" },
+  { "query": "Build a custom Layout protocol container that wraps chips in SwiftUI.", "should_trigger": false, "split": "train" },
+  { "query": "Turn this vague feature request into use cases with acceptance criteria.", "should_trigger": false, "split": "validation" },
+  { "query": "Migrate these XCTest cases to Swift Testing with #expect.", "should_trigger": false, "split": "validation" },
+  { "query": "Set up a GitHub Actions workflow to build and test my iOS app.", "should_trigger": false, "split": "validation" }
+]
