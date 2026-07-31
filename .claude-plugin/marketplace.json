@@ -1,19 +1,19 @@
 {
   "name": "swiftui-uikit-interop-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "owner": {
     "name": "SwiftyJourney",
     "email": "jfdoradotr@icloud.com"
   },
   "metadata": {
-    "description": "Bridge SwiftUI and UIKit correctly — embedding SwiftUI in UIKit, wrapping UIKit in SwiftUI with representables and coordinators, passing data across the boundary, and migrating to the SwiftUI app lifecycle."
+    "description": "Bridge SwiftUI and UIKit correctly \u2014 embedding SwiftUI in UIKit, wrapping UIKit in SwiftUI with representables and coordinators, passing data across the boundary, and migrating to the SwiftUI app lifecycle."
   },
   "plugins": [
     {
       "name": "swiftui-uikit-interop",
-      "description": "Bridge SwiftUI and UIKit correctly — embed SwiftUI in UIKit (UIHostingController, UIHostingConfiguration cells, widgets), wrap UIKit in SwiftUI (UIViewRepresentable/UIViewControllerRepresentable + Coordinator), pass data across the boundary, and migrate a UIKit app to the SwiftUI lifecycle.",
+      "description": "Bridge SwiftUI and UIKit correctly \u2014 embed SwiftUI in UIKit (UIHostingController, UIHostingConfiguration cells, widgets), wrap UIKit in SwiftUI (UIViewRepresentable/UIViewControllerRepresentable + Coordinator), pass data across the boundary, and migrate a UIKit app to the SwiftUI lifecycle.",
       "repository": "https://github.com/SwiftyJourney/swiftui-uikit-interop-skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "SwiftyJourney",
         "email": "jfdoradotr@icloud.com"

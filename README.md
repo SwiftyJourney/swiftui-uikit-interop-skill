@@ -46,14 +46,17 @@ npx skills add SwiftyJourney/swiftui-uikit-interop-skill
 ## Skill File Structure
 
 ```
-SKILL.md                              # Hub: behavior contract, diagnostic table, reference router
-references/
-├── hosting-controller.md             # UIHostingController: present, child-embed, subclass, sizing
-├── hosting-configuration.md          # UIHostingConfiguration for collection/table cells (iOS 16+)
-├── representables.md                 # UIViewRepresentable, UIViewControllerRepresentable, Coordinator
-├── passing-data-across-the-boundary.md  # init params, @Binding, closures, environment/trait forwarding
-├── widgets-and-live-activities.md    # SwiftUI in WidgetKit widgets and Live Activities
-└── lifecycle-migration.md            # UIKit AppDelegate/SceneDelegate → SwiftUI App lifecycle
+skills/swiftui-uikit-interop/         # the skill — this is what ships
+├── SKILL.md                        # Hub: behavior contract, diagnostic table, reference router
+└── references/
+    ├── hosting-controller.md             # UIHostingController: present, child-embed, subclass, sizing
+    ├── hosting-configuration.md          # UIHostingConfiguration for collection/table cells (iOS 16+)
+    ├── representables.md                 # UIViewRepresentable, UIViewControllerRepresentable, Coordinator
+    ├── passing-data-across-the-boundary.md  # init params, @Binding, closures, environment/trait forwarding
+    ├── widgets-and-live-activities.md    # SwiftUI in WidgetKit widgets and Live Activities
+    └── lifecycle-migration.md            # UIKit AppDelegate/SceneDelegate → SwiftUI App lifecycle
+evals/                              # Trigger eval queries + output-quality tests (repo-only)
+.claude-plugin/                     # plugin + marketplace manifests (repo-only)
 ```
 
 ## Related Skills

@@ -1,7 +1,7 @@
 {
   "name": "swiftui-uikit-interop",
-  "version": "1.0.0",
-  "description": "Bridge SwiftUI and UIKit correctly — embed SwiftUI in UIKit (UIHostingController, UIHostingConfiguration cells, widgets), wrap UIKit in SwiftUI (UIViewRepresentable/UIViewControllerRepresentable + Coordinator), pass data across the boundary, and migrate a UIKit app to the SwiftUI lifecycle.",
+  "version": "1.1.0",
+  "description": "Bridge SwiftUI and UIKit correctly \u2014 embed SwiftUI in UIKit (UIHostingController, UIHostingConfiguration cells, widgets), wrap UIKit in SwiftUI (UIViewRepresentable/UIViewControllerRepresentable + Coordinator), pass data across the boundary, and migrate a UIKit app to the SwiftUI lifecycle.",
   "author": {
     "name": "SwiftyJourney",
     "email": "jfdoradotr@icloud.com"
@@ -21,8 +21,5 @@
     "coordinator",
     "migration",
     "apple-platforms"
-  ],
-  "skills": [
-    "./"
   ]
 }
