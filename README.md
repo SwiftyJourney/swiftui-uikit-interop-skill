@@ -65,6 +65,7 @@ evals/                              # Trigger eval queries + output-quality test
 - [iOS Architecture Expert](https://github.com/SwiftyJourney/ios-architecture-expert-skill) — Clean modular architecture: composition root, protocol boundaries, generic presenters, Swift 6 concurrency
 - [Requirements Engineering](https://github.com/SwiftyJourney/requirements-engineering-skill) — Turn vague requirements into testable specs: BDD, use cases, contracts, diagrams
 - [Swift Language Expert](https://github.com/SwiftyJourney/swift-language-expert-skill) — Non-obvious Swift language & standard-library techniques
+- [Swift Testing Expert](https://github.com/SwiftyJourney/swift-testing-expert-skill) — Swift Testing syntax, XCTest migration, test doubles, deterministic async tests
 
 ## Credits
 
